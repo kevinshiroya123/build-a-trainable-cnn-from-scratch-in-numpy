@@ -62,8 +62,17 @@ def gather_true_class_probs(probs, labels):
     return probs[np.arange(len(probs)),labels]
     pass
 
-# Step 8 - cross_entropy_loss (not yet solved)
-# TODO: implement
+# Step 8 - cross_entropy_loss
+import numpy as np
+
+def cross_entropy_loss(probs, labels, eps=1e-12):
+    # TODO: return the mean negative log-likelihood of the true-class probabilities
+    a=gather_true_class_probs(probs,labels)
+    a=a+eps
+    a=np.log(a) * -1
+    return np.mean(a)
+
+    pass
 
 # Step 9 - accuracy (not yet solved)
 # TODO: implement
