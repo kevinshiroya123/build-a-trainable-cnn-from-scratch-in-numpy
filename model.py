@@ -68,9 +68,9 @@ import numpy as np
 def cross_entropy_loss(probs, labels, eps=1e-12):
     # TODO: return the mean negative log-likelihood of the true-class probabilities
     a=gather_true_class_probs(probs,labels)
-    a=a+eps
-    a=np.log(a) * -1
-    return np.mean(a)
+    a = np.clip(a, eps, 1.0)
+    a=np.log(a)
+    return float(-np.mean(a))
 
     pass
 
