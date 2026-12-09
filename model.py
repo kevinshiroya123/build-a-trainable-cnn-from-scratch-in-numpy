@@ -265,8 +265,22 @@ def conv2d_grad_input(d_out, cache):
 
     return dx
 
-# Step 19 - conv2d_grad_weights (not yet solved)
-# TODO: implement
+# Step 19 - conv2d_grad_weights
+def conv2d_grad_weights(d_out, cache):
+    cols = cache["cols"]
+    weights = cache["weights"]
+    C_out = weights.shape[0]
+
+    # (N, C_out, out_h, out_w)
+    # → (N, out_h, out_w, C_out)
+    # → (total_windows, C_out)
+    d_values = d_out.transpose(0, 2, 3, 1).reshape(-1, C_out)
+
+    # Sum contributions from every window for each filter weight.
+    d_flat_weights = d_values.T @ cols
+
+    # Restore (C_out, C_in, kernel_h, kernel_w).
+    return d_flat_weights.reshape(weights.shape)
 
 # Step 20 - conv2d_grad_bias (not yet solved)
 # TODO: implement
