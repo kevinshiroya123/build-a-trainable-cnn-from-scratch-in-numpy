@@ -110,8 +110,21 @@ def init_zero_bias(length):
     return np.zeros(length).astype(float)
     pass
 
-# Step 13 - pad_2d (not yet solved)
-# TODO: implement
+# Step 13 - pad_2d
+import numpy as np
+
+def pad_2d(images, pad):
+    return np.pad(
+        images,
+        pad_width=(
+            (0, 0),       # N: no extra images
+            (0, 0),       # C: no extra channels
+            (pad, pad),   # H: top and bottom
+            (pad, pad)    # W: left and right
+        ),
+        mode="constant",
+        constant_values=0
+    )
 
 # Step 14 - output_spatial_size (not yet solved)
 # TODO: implement
