@@ -239,8 +239,31 @@ def conv2d_forward(x, weights, bias, stride, padding):
 
     return out, cache
 
-# Step 18 - conv2d_grad_input (not yet solved)
-# TODO: implement
+# Step 18 - conv2d_grad_input
+def conv2d_grad_input(d_out, cache):
+    weights = cache["weights"]
+    C_out = weights.shape[0]
+
+    # One row per window, one column per output filter.
+    d_values = d_out.transpose(0, 2, 3, 1).reshape(-1, C_out)
+
+    # One row per filter.
+    flat_weights = weights.reshape(C_out, -1)
+
+    # Gradients for every value in every window.
+    d_cols = d_values @ flat_weights
+
+    # Add overlapping contributions into the original image layout.
+    dx = col2im(
+        d_cols,
+        cache["x_shape"],
+        cache["kernel_h"],
+        cache["kernel_w"],
+        cache["stride"],
+        cache["padding"]
+    )
+
+    return dx
 
 # Step 19 - conv2d_grad_weights (not yet solved)
 # TODO: implement
