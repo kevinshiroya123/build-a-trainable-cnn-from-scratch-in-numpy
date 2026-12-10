@@ -296,8 +296,45 @@ def conv2d_backward(d_out, cache):
 
     return dx, dW, db
 
-# Step 22 - maxpool2d_forward (not yet solved)
-# TODO: implement
+# Step 22 - maxpool2d_forward
+import numpy as np
+
+def maxpool2d_forward(x, kernel, stride):
+    N, C, H, W = x.shape
+
+    out_h = output_spatial_size(H, kernel, stride, 0)
+    out_w = output_spatial_size(W, kernel, stride, 0)
+
+    out = np.empty((N, C, out_h, out_w), dtype=x.dtype)
+    argmax = np.empty((N, C, out_h, out_w), dtype=np.int64)
+
+    for n in range(N):
+        for c in range(C):
+            for i in range(out_h):
+                for j in range(out_w):
+                    top = i * stride
+                    left = j * stride
+
+                    window = x[
+                        n, c,
+                        top:top + kernel,
+                        left:left + kernel
+                    ]
+
+                    flat = window.reshape(-1)
+                    index = np.argmax(flat)
+
+                    out[n, c, i, j] = flat[index]
+                    argmax[n, c, i, j] = index
+
+    cache = {
+        "x_shape": x.shape,
+        "argmax": argmax,
+        "kernel": kernel,
+        "stride": stride
+    }
+
+    return out, cache
 
 # Step 23 - scatter_grad_window (not yet solved)
 # TODO: implement
