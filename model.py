@@ -282,8 +282,11 @@ def conv2d_grad_weights(d_out, cache):
     # Restore (C_out, C_in, kernel_h, kernel_w).
     return d_flat_weights.reshape(weights.shape)
 
-# Step 20 - conv2d_grad_bias (not yet solved)
-# TODO: implement
+# Step 20 - conv2d_grad_bias
+import numpy as np
+
+def conv2d_grad_bias(d_out):
+    return np.sum(d_out, axis=(0, 2, 3))
 
 # Step 21 - conv2d_backward (not yet solved)
 # TODO: implement
