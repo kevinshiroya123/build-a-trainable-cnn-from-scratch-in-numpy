@@ -346,8 +346,39 @@ def scatter_grad_window(grad_value, argmax_index, kernel):
     window[row, col] = grad_value
     return window
 
-# Step 24 - maxpool2d_backward (not yet solved)
-# TODO: implement
+# Step 24 - maxpool2d_backward
+import numpy as np
+
+def maxpool2d_backward(d_out, cache):
+    x_shape = cache["x_shape"]
+    argmax = cache["argmax"]
+    kernel = cache["kernel"]
+    stride = cache["stride"]
+
+    dx = np.zeros(x_shape, dtype=d_out.dtype)
+
+    N, C, out_h, out_w = d_out.shape
+
+    for n in range(N):
+        for c in range(C):
+            for i in range(out_h):
+                for j in range(out_w):
+                    top = i * stride
+                    left = j * stride
+
+                    patch_grad = scatter_grad_window(
+                        d_out[n, c, i, j],
+                        argmax[n, c, i, j],
+                        kernel
+                    )
+
+                    dx[
+                        n, c,
+                        top:top + kernel,
+                        left:left + kernel
+                    ] += patch_grad
+
+    return dx
 
 # Step 25 - relu_forward (not yet solved)
 # TODO: implement
