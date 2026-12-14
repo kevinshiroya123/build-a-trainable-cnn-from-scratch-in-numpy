@@ -409,8 +409,10 @@ def linear_forward(x, weights, bias):
     cache = {"x": x, "weights": weights}
     return out, cache
 
-# Step 30 - linear_grad_input (not yet solved)
-# TODO: implement
+# Step 30 - linear_grad_input
+def linear_grad_input(d_out, cache):
+    weights = cache["weights"]
+    return d_out @ weights.T
 
 # Step 31 - linear_grad_weights (not yet solved)
 # TODO: implement
