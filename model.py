@@ -336,8 +336,15 @@ def maxpool2d_forward(x, kernel, stride):
 
     return out, cache
 
-# Step 23 - scatter_grad_window (not yet solved)
-# TODO: implement
+# Step 23 - scatter_grad_window
+def scatter_grad_window(grad_value, argmax_index, kernel):
+    window = np.zeros((kernel, kernel), dtype=float)
+
+    row = argmax_index // kernel
+    col = argmax_index % kernel
+
+    window[row, col] = grad_value
+    return window
 
 # Step 24 - maxpool2d_backward (not yet solved)
 # TODO: implement
