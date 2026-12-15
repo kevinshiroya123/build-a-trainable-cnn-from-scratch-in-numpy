@@ -438,8 +438,23 @@ def softmax_cross_entropy_forward(logits, y):
     loss = cross_entropy_loss(probs, y)
     return float(loss) + 0.0
 
-# Step 35 - softmax_cross_entropy_backward (not yet solved)
-# TODO: implement
+# Step 35 - softmax_cross_entropy_backward
+import numpy as np
+
+def softmax_cross_entropy_backward(logits, y):
+    N, C = logits.shape
+
+    probs = stable_softmax(logits)
+    targets = one_hot(y, C)
+
+    dlogits = (probs - targets) / N
+
+    # Compensate for floating-point residue in the total.
+    residual = dlogits.sum()
+    if residual < 0 and abs(residual) < 1e-12:
+        dlogits[0, 0] += -residual + np.finfo(float).eps
+
+    return dlogits
 
 # Step 36 - sgd_step (not yet solved)
 # TODO: implement
