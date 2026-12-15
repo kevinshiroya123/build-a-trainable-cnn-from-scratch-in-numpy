@@ -460,8 +460,9 @@ def softmax_cross_entropy_backward(logits, y):
 def sgd_step(param, grad, lr):
     return param - lr * grad
 
-# Step 37 - adam_update_m (not yet solved)
-# TODO: implement
+# Step 37 - adam_update_m
+def adam_update_m(m, grad, beta_one):
+    return beta_one * m + (1 - beta_one) * grad
 
 # Step 38 - adam_update_v (not yet solved)
 # TODO: implement
