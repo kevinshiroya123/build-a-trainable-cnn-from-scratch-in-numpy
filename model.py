@@ -518,8 +518,22 @@ def init_linear_layer(in_features, out_features, seed=0):
 
     return {"W": W, "b": b}
 
-# Step 44 - init_lenet (not yet solved)
-# TODO: implement
+# Step 44 - init_lenet
+def init_lenet(in_channels, num_classes, seed=0):
+    return {
+        "conv1": init_conv_layer(
+            6, in_channels, 5, seed=seed
+        ),
+        "conv2": init_conv_layer(
+            16, 6, 5, seed=seed + 1
+        ),
+        "fc1": init_linear_layer(
+            16 * 4 * 4, 120, seed=seed + 2
+        ),
+        "fc2": init_linear_layer(
+            120, num_classes, seed=seed + 3
+        )
+    }
 
 # Step 45 - forward_conv_block (not yet solved)
 # TODO: implement
